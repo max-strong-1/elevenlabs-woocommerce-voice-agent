@@ -1,0 +1,35 @@
+{
+  "type": "client",
+  "name": "add_to_cart",
+  "description": "Adds a product to the customer's WooCommerce shopping cart. This executes in the customer's browser. Use when customer confirms they want to purchase a product.",
+  "disable_interruptions": false,
+  "force_pre_tool_speech": "auto",
+  "assignments": [],
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "parameters": [
+    {
+      "name": "product_id",
+      "type": "number",
+      "description": "WooCommerce product ID to add to cart",
+      "required": true
+    },
+    {
+      "name": "quantity",
+      "type": "number",
+      "description": "Quantity to add (in tons or yards depending on product)",
+      "required": true
+    },
+    {
+      "name": "call_id",
+      "type": "string",
+      "description": "ElevenLabs call identifier",
+      "required": true,
+      "value_source": "dynamic_variable",
+      "dynamic_variable": "call_id"
+    }
+  ],
+  "webhook_url": "https://your-deployed-url.com/webhook",
+  "response_timeout_secs": 10
+}

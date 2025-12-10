@@ -1,0 +1,96 @@
+<!--
+  ElevenLabs Voice Widget Embed Code
+  Add this to your WordPress footer (Elementor HTML widget or theme footer.php)
+-->
+
+<!-- ElevenLabs Conversational AI Widget -->
+<script src="https://elevenlabs.io/convai-widget/index.js"></script>
+<script>
+  window.ElevenLabsWidget.init({
+    // REQUIRED: Replace with your actual agent ID from ElevenLabs dashboard
+    agentId: "YOUR_AGENT_ID_HERE",
+
+    // Widget appearance
+    widget: {
+      position: "bottom-right",
+      offset: {
+        bottom: "20px",
+        right: "20px"
+      },
+      avatar: {
+        type: "orb",
+        color: "#1A5276" // Milestone Trucks brand color
+      }
+    },
+
+    // Voice settings
+    voice: {
+      // Your chosen voice from ElevenLabs
+      voiceId: "YOUR_VOICE_ID_HERE"
+    },
+
+    // UI customization
+    ui: {
+      primaryColor: "#1A5276",
+      accentColor: "#4CAF50",
+      textColor: "#333333",
+      borderRadius: "12px"
+    },
+
+    // Greeting message
+    greeting: {
+      text: "Hi! I'm here to help you find the perfect gravel, soil, or mulch for your project. What are you working on?",
+      autoPlay: false // Don't auto-play on page load
+    },
+
+    // Callbacks
+    callbacks: {
+      onCallStart: function(callId) {
+        console.log('Voice call started:', callId);
+        // Dispatch custom event for command listener
+        window.dispatchEvent(new CustomEvent('elevenlabs:call:start', {
+          detail: { callId: callId }
+        }));
+      },
+
+      onCallEnd: function(callId) {
+        console.log('Voice call ended:', callId);
+        // Dispatch custom event for command listener
+        window.dispatchEvent(new CustomEvent('elevenlabs:call:end', {
+          detail: { callId: callId }
+        }));
+      },
+
+      onMessage: function(message) {
+        console.log('Agent message:', message);
+      },
+
+      onError: function(error) {
+        console.error('ElevenLabs error:', error);
+      }
+    }
+  });
+</script>
+
+<!-- Command Listener Script -->
+<script src="/wp-content/themes/your-theme/js/command-listener.js"></script>
+
+<!-- Optional: Custom styling -->
+<style>
+  /* Override widget styles if needed */
+  .elevenlabs-widget {
+    font-family: 'Merriweather', serif; /* Match your site font */
+  }
+
+  /* Notification animation */
+  @keyframes slideIn {
+    from {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+</style>

@@ -1,0 +1,64 @@
+{
+  "type": "webhook",
+  "name": "get_product_details",
+  "description": "Gets detailed information about a specific product including full description, specifications, and attributes. Use when customer asks for more details about a product.",
+  "disable_interruptions": false,
+  "force_pre_tool_speech": "auto",
+  "assignments": [],
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "api_schema": {
+    "url": "https://your-deployed-url.com/webhook",
+    "method": "POST",
+    "path_params_schema": [],
+    "query_params_schema": [],
+    "request_body_schema": {
+      "id": "request_body",
+      "type": "object",
+      "description": "Request payload for product details",
+      "required": true,
+      "properties": [
+        {
+          "id": "tool_name",
+          "type": "string",
+          "value_type": "constant",
+          "description": "The tool to call",
+          "dynamic_variable": "",
+          "constant_value": "get_product_details",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "product_id",
+          "type": "number",
+          "value_type": "llm_prompt",
+          "description": "WooCommerce product ID number",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "call_id",
+          "type": "string",
+          "value_type": "dynamic_variable",
+          "description": "ElevenLabs call identifier",
+          "dynamic_variable": "call_id",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        }
+      ]
+    },
+    "request_headers": [],
+    "auth_connection": null
+  },
+  "response_timeout_secs": 15,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  }
+}

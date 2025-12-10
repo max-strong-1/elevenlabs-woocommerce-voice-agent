@@ -1,0 +1,64 @@
+{
+  "type": "webhook",
+  "name": "set_delivery_location",
+  "description": "Validates the customer's zip code and sets their delivery region. MUST be called before searching for products. Returns success if zip code is in service area.",
+  "disable_interruptions": false,
+  "force_pre_tool_speech": "auto",
+  "assignments": [],
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "api_schema": {
+    "url": "https://your-deployed-url.com/webhook",
+    "method": "POST",
+    "path_params_schema": [],
+    "query_params_schema": [],
+    "request_body_schema": {
+      "id": "request_body",
+      "type": "object",
+      "description": "Request payload for setting delivery location",
+      "required": true,
+      "properties": [
+        {
+          "id": "tool_name",
+          "type": "string",
+          "value_type": "constant",
+          "description": "The tool to call",
+          "dynamic_variable": "",
+          "constant_value": "set_delivery_location",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "zip_code",
+          "type": "string",
+          "value_type": "llm_prompt",
+          "description": "5-digit US zip code for delivery location",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "call_id",
+          "type": "string",
+          "value_type": "dynamic_variable",
+          "description": "ElevenLabs call identifier",
+          "dynamic_variable": "call_id",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        }
+      ]
+    },
+    "request_headers": [],
+    "auth_connection": null
+  },
+  "response_timeout_secs": 15,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  }
+}

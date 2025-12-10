@@ -1,0 +1,30 @@
+{
+  "type": "client",
+  "name": "navigate_to_checkout",
+  "description": "Navigates the customer's browser to the checkout page. Use when customer is ready to complete their purchase.",
+  "disable_interruptions": false,
+  "force_pre_tool_speech": "auto",
+  "assignments": [],
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "parameters": [
+    {
+      "name": "destination",
+      "type": "string",
+      "description": "URL path to navigate to (default: /checkout)",
+      "required": false,
+      "default_value": "/checkout"
+    },
+    {
+      "name": "call_id",
+      "type": "string",
+      "description": "ElevenLabs call identifier",
+      "required": true,
+      "value_source": "dynamic_variable",
+      "dynamic_variable": "call_id"
+    }
+  ],
+  "webhook_url": "https://your-deployed-url.com/webhook",
+  "response_timeout_secs": 5
+}

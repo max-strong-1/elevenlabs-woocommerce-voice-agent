@@ -1,0 +1,64 @@
+{
+  "type": "webhook",
+  "name": "search_products",
+  "description": "Searches for available products in the customer's delivery area. Only call this AFTER set_delivery_location has been called successfully. Returns list of products with prices and details.",
+  "disable_interruptions": false,
+  "force_pre_tool_speech": "auto",
+  "assignments": [],
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "api_schema": {
+    "url": "https://your-deployed-url.com/webhook",
+    "method": "POST",
+    "path_params_schema": [],
+    "query_params_schema": [],
+    "request_body_schema": {
+      "id": "request_body",
+      "type": "object",
+      "description": "Request payload for product search",
+      "required": true,
+      "properties": [
+        {
+          "id": "tool_name",
+          "type": "string",
+          "value_type": "constant",
+          "description": "The tool to call",
+          "dynamic_variable": "",
+          "constant_value": "search_products",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "keyword",
+          "type": "string",
+          "value_type": "llm_prompt",
+          "description": "Product search keyword (e.g., '57 gravel', 'topsoil', 'mulch', 'limestone')",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "call_id",
+          "type": "string",
+          "value_type": "dynamic_variable",
+          "description": "ElevenLabs call identifier",
+          "dynamic_variable": "call_id",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        }
+      ]
+    },
+    "request_headers": [],
+    "auth_connection": null
+  },
+  "response_timeout_secs": 20,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "type": "webhook",
+  "name": "consult_material",
+  "description": "Analyzes a customer's project description and recommends appropriate gravel, soil, or mulch products. Use when customer describes what they're working on (e.g., 'driveway', 'drainage', 'garden').",
+  "disable_interruptions": false,
+  "force_pre_tool_speech": "auto",
+  "assignments": [],
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "api_schema": {
+    "url": "https://your-deployed-url.com/webhook",
+    "method": "POST",
+    "path_params_schema": [],
+    "query_params_schema": [],
+    "request_body_schema": {
+      "id": "request_body",
+      "type": "object",
+      "description": "Request payload for material consultation",
+      "required": true,
+      "properties": [
+        {
+          "id": "tool_name",
+          "type": "string",
+          "value_type": "constant",
+          "description": "The tool to call",
+          "dynamic_variable": "",
+          "constant_value": "consult_material",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "project_description",
+          "type": "string",
+          "value_type": "llm_prompt",
+          "description": "Customer's description of their project (e.g., 'building a driveway', 'fixing drainage issues', 'landscaping my yard')",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "call_id",
+          "type": "string",
+          "value_type": "dynamic_variable",
+          "description": "ElevenLabs call identifier",
+          "dynamic_variable": "call_id",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        }
+      ]
+    },
+    "request_headers": [],
+    "auth_connection": null
+  },
+  "response_timeout_secs": 15,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  }
+}
